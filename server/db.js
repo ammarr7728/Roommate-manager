@@ -1,13 +1,32 @@
 // Database layer: SQLite (file based). Schema follows the class diagrams of PM1.
-const Database = require('better-sqlite3');
+const { DatabaseSync } = require('node:sqlite'); // built into Node 22.5+ (no native build needed)
 const fs = require('fs');
 const path = require('path');
 
 const dbPath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'roommate.db');
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
-const db = new Database(dbPath);
-db.pragma('journal_mode = WAL');
-db.pragma('foreign_keys = ON');
+const raw = new DatabaseSync(dbPath);
+raw.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+
+// Tiny adapter so the rest of the code can use the familiar prepare/run/get/all/transaction API.
+const clean = (a) => a.map((v) => (v === undefined ? null : typeof v === 'boolean' ? Number(v) : v));
+const db = {
+  exec: (sql) => raw.exec(sql),
+  pragma: (p) => raw.exec(`PRAGMA ${p}`),
+  prepare(sql) {
+    const st = raw.prepare(sql);
+    return {
+      run: (...a) => { const r = st.run(...clean(a)); return { changes: Number(r.changes), lastInsertRowid: Number(r.lastInsertRowid) }; },
+      get: (...a) => st.get(...clean(a)),
+      all: (...a) => st.all(...clean(a)),
+    };
+  },
+  transaction: (fn) => (...args) => {
+    if (raw.isTransaction) return fn(...args);
+    raw.exec('BEGIN');
+    try { const r = fn(...args); raw.exec('COMMIT'); return r; } catch (e) { raw.exec('ROLLBACK'); throw e; }
+  },
+};
 
 db.exec(`
 -- SS1 Accounts

@@ -26,11 +26,11 @@ group chat/polls and notifications — with a separate area for the **Dorm Admin
 ## Tech stack
 * **Frontend:** HTML + CSS + vanilla JavaScript single-page app (`public/`)
 * **Backend:** Node.js + Express REST API (`server/`), real-time chat & alerts with Server-Sent Events
-* **Database:** SQLite via `better-sqlite3` (`data/roommate.db`, created and seeded automatically)
+* **Database:** SQLite via the `node:sqlite` module built into Node 22.5+ (`data/roommate.db`, created and seeded automatically)
 * **Architecture:** one route module per subsystem (`server/routes/*.js`) ↔ one page module (`public/js/pages/*.js`); shared helpers in `server/util.js`, `server/debts.js`, background reminders in `server/jobs.js`
 
 ## How to run
-Requirements: **Node.js 18+**
+Requirements: **Node.js 22.5+ (22 LTS or newer)**
 
 ```bash
 git clone <repo-url>
