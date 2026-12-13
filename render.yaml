@@ -1,0 +1,16 @@
+# Render.com blueprint (free web service). Connect the GitHub repo -> New -> Blueprint.
+services:
+  - type: web
+    name: roommate-manager
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DEMO_MODE
+        value: "true"
+      - key: TZ
+        value: Africa/Cairo
