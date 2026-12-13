@@ -64,7 +64,7 @@ App.render = async function render() {
   root.innerHTML = `<div class="shell"><aside class="side" id="side"><div class="brand"><i>🏠</i>Roommate Manager</div><nav class="nav">${groups}</nav></aside>
     <div class="main"><div id="urgent"></div><header class="top"><button class="btn menu-btn" onclick="document.getElementById('side').classList.toggle('open')" aria-label="Menu">☰</button>
       ${App.user.role === 'student' && App.user.house_id ? `<button class="btn sos" onclick="A.sos()" title="SOS">🆘 ${t('SOS')}</button>` : ''}
-      <div class="who"><button class="lang" onclick="App.toggleLang()">${App.lang === 'ar' ? 'English' : 'العربية'}</button>
+      <div class="who">
         <span class="small muted">${esc(App.user.name)} · ${esc(t(App.user.role === 'admin' ? 'Dorm Admin' : 'Student'))}</span><button class="btn sm" onclick="App.logout()">${t('Log out')}</button></div></header>
       <main class="page" id="page"></main></div></div>`;
   $('#side').addEventListener('click', (e) => { if (e.target.closest('a')) $('#side').classList.remove('open'); });

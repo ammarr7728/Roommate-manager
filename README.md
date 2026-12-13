@@ -24,7 +24,7 @@ group chat/polls and notifications — with a separate area for the **Dorm Admin
 | Shada | SS10 Communication · SS11 Notifications (`shada`) | FR 17–20 |
 
 ## Tech stack
-* **Frontend:** HTML + CSS + vanilla JavaScript single-page app (`public/`), English / Arabic (RTL)
+* **Frontend:** HTML + CSS + vanilla JavaScript single-page app (`public/`)
 * **Backend:** Node.js + Express REST API (`server/`), real-time chat & alerts with Server-Sent Events
 * **Database:** SQLite via `better-sqlite3` (`data/roommate.db`, created and seeded automatically)
 * **Architecture:** one route module per subsystem (`server/routes/*.js`) ↔ one page module (`public/js/pages/*.js`); shared helpers in `server/util.js`, `server/debts.js`, background reminders in `server/jobs.js`
@@ -68,7 +68,7 @@ To try registration use the unregistered resident ID `24100620` with any `@aiu.e
 | SS8 Access (FR 13–14) / SS9 Rules (FR 15–16) | `routes/access.js`, `routes/rules.js` | `pages/access.js` |
 | SS10 Communication (FR 17–18) / SS11 Notifications (FR 19–20) | `routes/communication.js`, `routes/notifications.js`, `server/jobs.js` | `pages/communication.js`, `pages/notifications.js` |
 
-Non-functional requirements covered: role-based access control on every endpoint, salted `scrypt` password hashes, account lock after 5 failed logins, input validation on server and client, file-size/type limits, bilingual RTL UI, responsive layout, urgent alerts pushed in real time.
+Non-functional requirements covered: role-based access control on every endpoint, salted `scrypt` password hashes, account lock after 5 failed logins, input validation on server and client, file-size/type limits, responsive layout, urgent alerts pushed in real time.
 
 ## Documentation
 * [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) – free hosting (Render + GitHub Pages)

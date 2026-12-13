@@ -1,6 +1,6 @@
 // Core helpers shared by all pages: API client, modal/forms, toasts, tables, i18n.
 const App = { user: null, token: null, lang: 'en', hid: null, pages: {}, houses: [], cleanup: null, unread: 0 };
-try { App.token = localStorage.getItem('rm_token'); App.lang = localStorage.getItem('rm_lang') || 'en'; App.hid = localStorage.getItem('rm_hid'); } catch (e) {}
+try { App.token = localStorage.getItem('rm_token'); App.lang = 'en'; App.hid = localStorage.getItem('rm_hid'); } catch (e) {}
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const t = (s) => (App.lang === 'ar' && window.AR && window.AR[s]) || s;

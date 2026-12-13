@@ -1,6 +1,5 @@
 // SS1 Accounts — pages: login, register, forgot password, reset password, profile. Owner: Sondos
-const authShell = (title, body) => `<div class="auth"><div class="card"><div class="brand" style="color:var(--ink)"><i style="color:#fff">🏠</i>Roommate Manager</div><h1>${esc(t(title))}</h1><div class="err" id="autherr"></div>${body}
-  <div class="row" style="margin-top:14px;justify-content:space-between"><span></span><button class="lang" type="button" onclick="App.toggleLang()">${App.lang === 'ar' ? 'English' : 'العربية'}</button></div></div></div>`;
+const authShell = (title, body) => `<div class="auth"><div class="card"><div class="brand" style="color:var(--ink)"><i style="color:#fff">🏠</i>Roommate Manager</div><h1>${esc(t(title))}</h1><div class="err" id="autherr"></div>${body}</div></div>`;
 const authErr = (m) => { const e = $('#autherr'); e.textContent = m; e.classList.add('show'); };
 function authForm(id, onSubmit) {
   $(id).addEventListener('submit', async (ev) => {
