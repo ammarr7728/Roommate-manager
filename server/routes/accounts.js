@@ -53,7 +53,7 @@ pub.post('/auth/login', (req, res) => {
 
 priv.post('/auth/logout', (req, res) => res.json({ ok: true })); // tokens are stateless; client discards it
 
-// FR 1.3 forgot / reset password (link valid 30 minutes). Demo mode returns the link instead of e-mailing it.
+// FR 1.3 forgot / reset password (link valid 30 minutes). The link is only returned in the response when DEMO_MODE=true (local demos); otherwise it is only written to the server log.
 pub.post('/auth/forgot', (req, res) => {
   const email = U.clean(req.body.email).toLowerCase();
   const user = db.prepare('SELECT * FROM users WHERE email=?').get(email);
@@ -63,7 +63,7 @@ pub.post('/auth/forgot', (req, res) => {
     db.prepare('INSERT INTO reset_tokens (token,user_id,expires_at) VALUES (?,?,?)').run(token, user.id, Date.now() + RESET_MIN * 60000);
     const link = `/#/reset/${token}`;
     console.log(`[mail] password reset link for ${email}: ${link}`);
-    if (process.env.DEMO_MODE !== 'false') out.demo_link = link;
+    if (process.env.DEMO_MODE === 'true') out.demo_link = link; // never enable on a public site: it hands out reset links
   }
   res.json(out);
 });

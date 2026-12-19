@@ -6,7 +6,7 @@
    (build `npm install`, start `npm start`, health check `/api/health`).
    *(Manual alternative: New → Web Service, Runtime Node, Build `npm install`, Start `npm start`, Plan Free.)*
 3. Wait for the first deploy. The app seeds demo data automatically on first start.
-4. Open `https://<your-service>.onrender.com` — log in with the demo accounts from the README.
+4. Open `https://<your-service>.onrender.com` — log in with the demo accounts (kept privately by the team; on Render the passwords are in the service Environment tab: `ADMIN_PASSWORD`, `STUDENT_PASSWORD`).
 
 Notes
 * Free instances sleep after ~15 min idle (first request takes ~30 s) and the SQLite file is reset on each redeploy — fine for a demo, the seed data is recreated.

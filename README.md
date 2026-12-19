@@ -42,14 +42,9 @@ The database file is created on the first start and filled with demo data (`npm 
 Run the automated API tests with `npm test`.
 
 ### Demo accounts
-| Role | Email | Password |
-|---|---|---|
-| Dorm Admin | `admin@aiu.edu.eg` | `Admin@123` |
-| Student (Palm House) | `ammar.moustafa.2025@aiu.edu.eg`, `aya.ali.2025@aiu.edu.eg`, `abdurahman.mohmmed.2025@aiu.edu.eg`, `jana.abdelal.2025@aiu.edu.eg` | `Student@123` |
-| Student (Olive House) | `shada.shabaan.2025@aiu.edu.eg`, `sondos.ali.2025@aiu.edu.eg` | `Student@123` |
-| Unassigned student | `nour.hassan.2025@aiu.edu.eg` | `Student@123` |
-
-To try registration use the unregistered resident ID `24100620` with any `@aiu.edu.eg` email. All IDs and names in the seed data are demo data.
+Demo logins are **not published** in this repository or on the website. The team keeps them in `DEMO_ACCOUNTS.private.md`
+(git-ignored). On Render the passwords are generated at deploy time (Environment tab: `ADMIN_PASSWORD`, `STUDENT_PASSWORD`).
+All IDs and names in the seed data are demo data.
 
 ## Features by user type
 **Student** – profile · expenses (equal split) · bills (view) · shared bills (equal / custom / %) · payments & settlement confirmation · receipts · reports + PDF · supplies with low-stock alerts · chores with rotation · visitor requests · incident reporting + SOS · student ID · entry hours / guests / entry log · house rules, penalties, rewards · complaints · group chat with files · polls · notifications + preferences · reminders with snooze.

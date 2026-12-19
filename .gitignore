@@ -3,3 +3,4 @@ data/*.db
 data/*.db-*
 .env
 *.log
+DEMO_ACCOUNTS.private.md

@@ -3,7 +3,8 @@ const db = require('./db');
 const U = require('./util');
 const D = require('./debts');
 
-const PW_STUDENT = 'Student@123', PW_ADMIN = 'Admin@123';
+// Demo passwords: set ADMIN_PASSWORD / STUDENT_PASSWORD in the environment (see render.yaml). The defaults are for local use only.
+const PW_STUDENT = process.env.STUDENT_PASSWORD || 'Student@123', PW_ADMIN = process.env.ADMIN_PASSWORD || 'Admin@123';
 
 function seed() {
   const t = U.today(), d = (n) => U.addDays(t, n);
@@ -109,6 +110,6 @@ if (require.main === module) {
     db.pragma('foreign_keys = ON');
   }
   seedIfEmpty();
-  console.log('Seeded. Admin: admin@aiu.edu.eg / ' + PW_ADMIN + '   Students: <email from the team table> / ' + PW_STUDENT);
+  console.log('Seeded. See DEMO_ACCOUNTS.private.md (not committed) for the demo logins.');
 }
 module.exports = { seedIfEmpty };

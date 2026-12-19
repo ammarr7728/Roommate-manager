@@ -11,6 +11,10 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: DEMO_MODE
-        value: "true"
+        value: "false"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: STUDENT_PASSWORD
+        generateValue: true
       - key: TZ
         value: Africa/Cairo

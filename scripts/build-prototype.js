@@ -8,9 +8,9 @@ const STUDENT = ['/me', '/dashboard', '/my-house', '/expenses', '/expense-catego
 const ADMIN = ['/me', '/dashboard', '/houses', '/students', '/complaints', '/bills?hid=1', '/bill-types', '/admin/visitors', '/incidents', '/student-ids', '/notifications'];
 (async () => {
   const snap = {};
-  for (const [role, email, pw, list] of [['student', 'ammar.moustafa.2025@aiu.edu.eg', 'Student@123', STUDENT], ['admin', 'admin@aiu.edu.eg', 'Admin@123', ADMIN]]) {
+  for (const [role, email, pw, list] of [['student', 'ammar.moustafa.2025@aiu.edu.eg', process.env.STUDENT_PASSWORD || 'Student@123', STUDENT], ['admin', 'admin@aiu.edu.eg', process.env.ADMIN_PASSWORD || 'Admin@123', ADMIN]]) {
     const l = await call('/auth/login', null, 'POST', { email, password: pw });
-    snap[role] = { email, token: l.token, user: l.user };
+    snap[role] = { user: l.user }; // no token / login data is kept in the public prototype
     for (const p of list) snap[role][key(p)] = await call(p, l.token);
   }
   fs.rmSync(OUT, { recursive: true, force: true });
@@ -24,13 +24,15 @@ const ADMIN = ['/me', '/dashboard', '/houses', '/students', '/complaints', '/bil
   window.fetch = function (url, opt = {}) {
     if (!String(url).startsWith('/api')) return Promise.reject(new Error('offline'));
     const path = String(url).slice(4).split('?')[0], m = (opt.method || 'GET').toUpperCase(), body = opt.body ? JSON.parse(opt.body) : {};
-    if (path === '/auth/login') { const r = body.email === P.admin.email ? 'admin' : 'student'; localStorage.setItem('rm_proto_role', r); return json({ token: 'proto', user: P[r].user }); }
-    if (path === '/auth/forgot') return json({ ok: true, message: 'If this email is registered, a reset link was sent.', demo_link: '#/login' });
+    if (path === '/auth/login') { const r = /^admin/i.test(String(body.email || '')) ? 'admin' : 'student'; localStorage.setItem('rm_proto_role', r); return json({ token: 'proto', user: P[r].user }); }
+    if (path === '/auth/forgot') return json({ ok: true, message: 'If this email is registered, a reset link was sent.', });
     if (path === '/auth/register') { localStorage.setItem('rm_proto_role', 'student'); return json({ token: 'proto', user: P.student.user }, 201); }
     if (m !== 'GET') { setTimeout(() => typeof toast === 'function' && toast('Prototype: change not saved', ''), 50); return json({ ok: true, id: 1, sent_to_admin: true, contacts: 1, unscheduled: false }, 201); }
     const d = P[role()][path]; return d === undefined ? json({ error: 'Not part of the prototype' }, 404) : json(d);
   };
 })();`);
+  const accP = path.join(OUT, 'js', 'pages', 'accounts.js');
+  fs.writeFileSync(accP, fs.readFileSync(accP, 'utf8').replace("</div>`);\n    authForm('#f', async (d) => { App.login(await POST('/auth/login', d)); });", "</div>\n      <div class=\"demo\">Prototype: type any email and password. An email starting with <code>admin</code> opens the Dorm Admin view.</div>`);\n    authForm('#f', async (d) => { App.login(await POST('/auth/login', d)); });"));
   let html = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
   html = html.replace('<script src="js/i18n.js">', '<script src="data.js"></script><script src="shim.js"></script><script src="js/i18n.js">').replace('<title>Roommate Manager</title>', '<title>Roommate Manager — UI prototype</title>');
   fs.writeFileSync(path.join(OUT, 'index.html'), html);

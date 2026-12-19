@@ -13,8 +13,7 @@ page('login', {
   render(el) {
     el.innerHTML = authShell('Log in', `<form id="f">${fields([{ name: 'email', label: 'Email', type: 'email', required: true, autocomplete: 'username' }, { name: 'password', label: 'Password', type: 'password', required: true, autocomplete: 'current-password' }])}
       <button class="btn primary" style="width:100%;justify-content:center">${t('Log in')}</button></form>
-      <div class="row between" style="margin-top:12px"><a href="#/forgot">${t('Forgot your password?')}</a><a href="#/register">${t('Create an account')}</a></div>
-      <div class="demo"><b>Demo accounts</b><br>Admin: <code>admin@aiu.edu.eg</code> / <code>Admin@123</code><br>Student: <code>shada.shabaan.2025@aiu.edu.eg</code> / <code>Student@123</code></div>`);
+      <div class="row between" style="margin-top:12px"><a href="#/forgot">${t('Forgot your password?')}</a><a href="#/register">${t('Create an account')}</a></div>`);
     authForm('#f', async (d) => { App.login(await POST('/auth/login', d)); });
   },
 });
@@ -24,8 +23,7 @@ page('register', {
   render(el) {
     el.innerHTML = authShell('Create an account', `<form id="f">${fields([{ name: 'university_id', label: 'University ID', required: true, hint: 'Only IDs in the dorm residents list can register.' }, { name: 'name', label: 'Full name', required: true },
       { name: 'email', label: 'University email', type: 'email', required: true, placeholder: 'name@aiu.edu.eg' }, { name: 'password', label: 'Password', type: 'password', required: true, hint: 'At least 8 characters, with letters and digits.', autocomplete: 'new-password' }])}
-      <button class="btn primary" style="width:100%;justify-content:center">${t('Register')}</button></form><p class="small" style="margin-top:12px"><a href="#/login">${t('Back to log in')}</a></p>
-      <div class="demo">Demo: unregistered resident <code>24100620</code> (Salma Ehab)</div>`);
+      <button class="btn primary" style="width:100%;justify-content:center">${t('Register')}</button></form><p class="small" style="margin-top:12px"><a href="#/login">${t('Back to log in')}</a></p>`);
     authForm('#f', async (d) => { App.login(await POST('/auth/register', d)); });
   },
 });
