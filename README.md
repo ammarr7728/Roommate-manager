@@ -8,7 +8,6 @@ group chat/polls and notifications — with a separate area for the **Dorm Admin
 
 | Link | URL |
 |---|---|
-| 🌐 Live website | _add the Render URL here_ |
 | 🎬 Demo video | _add the video link here_ |
 | 🎨 Clickable UI prototype | _add the GitHub Pages link here_ (folder `prototype/`) |
 
