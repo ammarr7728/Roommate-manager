@@ -4,12 +4,7 @@ A web application that helps university students living in shared dorm apartment
 expenses and bills, payments between roommates, supplies and chores, visitors and safety, entry schedule, house rules,
 group chat/polls and notifications — with a separate area for the **Dorm Admin**.
 
-**Course:** CSE251 – Software Engineering · Faculty of Computer Science & Engineering, Alamein University
-
-| Link | URL |
-|---|---|
-| 🎬 Demo video | _add the video link here_ |
-| 🎨 Clickable UI prototype | _add the GitHub Pages link here_ (folder `prototype/`) |
+**Course:** CSE251 – Software Engineering · Faculty of Computer Science & Engineering, Alamein University |
 
 ## Team
 
@@ -70,4 +65,4 @@ Non-functional requirements covered: role-based access control on every endpoint
 * [`docs/DESIGN_NOTES.md`](docs/DESIGN_NOTES.md) – design decisions and assumptions
 
 ## Git workflow
-`main` holds the integrated project. Every member has a branch named after them (`sondos`, `abdo`, `ammar`, `aya`, `jana`, `shada`) containing the commits for their subsystems; branches are merged into `main` by pull request.
+`main` holds the integrated project. Every member has a branch named after them (`sondos`, `abdo`, `ammar`, `jana`, `shada`) containing the commits for their subsystems; branches are merged into `main` by pull request.
